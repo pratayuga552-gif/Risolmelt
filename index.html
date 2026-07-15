@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risol Melt - Single Page</title>
+    <!-- Font Awesome & Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Pacifico&family=Nunito:wght@400;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* === MENGIMPOR FONT CUSTOM "NEW SOSIS" === */
+        @font-face {
+            font-family: 'New Sosis';
+            src: url('New\ Sosis.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        /* === VARIABEL WARNA RISOL MELT === */
+        :root {
+            --bg-yellow-orange: #F8AF3C;
+            --text-dark-orange: #E66C24;
+            --white: #FFFFFF;
+            --text-dark: #333333;
+        }
+
+        /* === RESET & GLOBAL === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-image: url('bg.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: scroll; 
+            background-color: var(--bg-yellow-orange);
+            color: var(--text-dark);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden; 
+        }
+
+        body.no-scroll {
+            overflow: hidden;
+        }
+
+        p {
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: -0.5px; 
+        }
+
+        h1, h2, h3, .btn-order, .btn-ig, .btn-order-modal {
+            font-family: 'New Sosis', cursive, sans-serif;
+            color: var(--white);
+            letter-spacing: 1px;
+        }
+
+        @keyframes slideUpFade {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+            animation: slideUpFade 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        .text-orange { color: var(--text-dark-orange); }
+
+        /* === LOGIN OVERLAY === */
+        .login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-yellow-orange);
+            background-image: url('bg.jpeg'); 
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999; 
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .login-card {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            max-width: 400px;
+            width: 90%;
+            animation: slideUpFade 0.8s ease forwards;
+        }
+
+        .login-card h2 {
+            color: var(--text-dark-orange);
+            font-size: 4.2rem;
+            margin-bottom: 20px;
+            line-height: 55px;
+        }
+
+        .login-card input {
+            width: 100%; padding: 12px 15px; border: 2px solid var(--bg-yellow-orange);
+            border-radius: 10px; font-family: 'Nunito', sans-serif; font-size: 1.1rem;
+            margin-bottom: 20px; outline: none; transition: border-color 0.3s;
+        }
+
+        .login-card input:focus { border-color: var(--text-dark-orange); }
+
+        .login-card button {
+            width: 100%; background-color: var(--text-dark-orange); color: white; border: none;
+            padding: 12px; font-size: 1.2rem; font-family: 'Poppins', sans-serif; font-weight: bold;
+            border-radius: 10px; cursor: pointer; transition: background-color 0.3s, transform 0.2s;
+        }
+        .login-card button:hover { background-color: #d1591c; transform: translateY(-2px); }
+
+        /* === HEADER & NAVBAR === */
+        header {
+            background-color: var(--white); padding: 15px 6%; display: flex; 
+            justify-content: space-between; align-items: center; position: relative; z-index: 10;
+        }
+        .logo { font-family: 'Pacifico', cursive; font-size: 2.8rem; color: var(--text-dark-orange); margin-bottom: 0; }
+        
+        nav { display: flex; gap: 10px; }
+        nav a {
+            color: var(--text-dark-orange); text-decoration: none; font-weight: bold;
+            font-size: 1.1rem; cursor: pointer; padding: 8px 20px; border-radius: 20px;
+            background-color: transparent; transition: all 0.3s ease; 
+        }
+        nav a:hover, nav a.active { color: white; background-color: #e6683c; }
+
+        /* === HERO SECTION === */
+        .hero { text-align: center; }
+
+        #welcomeText {
+            font-family: 'Poppins', sans-serif; font-size: 1.5rem; font-weight: 600; color: var(--white);
+            display: inline-block; padding: 8px 20px; border-radius: 30px; margin-top: 50px; margin-bottom: -50px;
+        }
+
+        .hero-top-text { font-size: 5rem; margin-top: 50px; margin-bottom: -60px; text-align: center; white-space: nowrap; position: relative; left: 50%; transform: translateX(-50%); width: max-content; }
+        .hero-main-text { font-size: 18rem; line-height: 225px; margin-top: 50px; margin-bottom: 50px; text-align: center; white-space: nowrap; position: relative; left: 50%; transform: translateX(-50%); width: max-content; }
+
+        .hero-toptwo-text { font-size: 18rem; margin-top: -10px; margin-bottom: -115px; text-align: center; white-space: nowrap; position: relative; left: 50%; transform: translateX(-50%); width: max-content; }
+        .hero-maintwo-text { font-size: 10rem; line-height: 125px; margin-top: -50px; margin-bottom: 100px; text-align: center; white-space: nowrap; position: relative; left: 50%; transform: translateX(-50%); width: max-content; }
+
+        .hero p { font-size: 1rem; color: var(--white); font-weight: 500; margin-bottom: 20px; }
+
+        .info-badge { display: inline-block; background-color: var(--white); color: var(--text-dark-orange); padding: 8px 15px; border-radius: 20px; margin: 5px; font-weight: bold; font-size: 0.9rem; font-family: 'Poppins', sans-serif; letter-spacing: -0.3px; transition: 0.3s; }
+        .info-badge:hover { background-color: #E66C24; color: #FFFFFF; }
+
+        /* === ABOUT SECTION === */
+        .about-full-width { background-color: var(--white); width: 100%; flex-grow: 1; display: flex; justify-content: center; align-items: center; padding: 80px 2%; margin-top: 60px; box-shadow: 0 -10px 30px rgba(0,0,0,0.1); }
+        .about-content { display: flex; width: 100%; max-width: 1800px; gap: 40px; align-items: center; justify-content: space-between; }
+        .about-img { flex: 1; display: flex; justify-content: flex-start; padding-left: 2%; }
+        .about-img img { width: 100%; max-width: 900px; height: auto; transition: transform 0.5s ease; }
+        .about-img img:hover { transform: scale(1.05) rotate(-3deg); filter: drop-shadow(0 15px 20px rgba(255, 183, 49, 0.425)); }
+        .about-text { flex: 1.2; text-align: left; padding-right: 4%; }
+        .about-text h2 { font-size: 8rem; color: black; margin-bottom: 50px; line-height: 0.8; text-shadow: none; }
+        .about-text p { color: var(--text-dark); font-size: 1.2rem; line-height: 1.8; margin-bottom: 20px; }
+
+        /* === OWNER PROFILES SECTION === */
+        .owner-section { margin-top: 80px; padding-top: 40px; border-top: 2px dashed rgba(255, 255, 255, 0.5); text-align: center; margin-bottom: 40px; }
+        .owner-title { font-size: 3.5rem; margin-bottom: 30px; }
+        .profile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; justify-content: center; margin-bottom: 30px; }
+        .profile-card { background-color: var(--white); border-radius: 20px; padding: 30px 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.15); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .profile-card:hover { transform: translateY(-8px); box-shadow: 0 15px 25px rgba(0,0,0,0.3); }
+        .profile-icon { font-size: 4rem; color: var(--bg-yellow-orange); margin-bottom: 15px; }
+        .profile-icon img { width: 130px; height: 130px; object-fit: cover; border-radius: 50%; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .profile-name { font-family: 'Poppins', sans-serif; font-size: 1.4rem; color: black; margin-bottom: 10px; font-weight: 700; }
+        .profile-desk { font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 0.7rem; color: var(--text-dark-orange); margin-bottom: 35px; line-height: 1.3; }
+        .profile-links { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        .profile-btn { display: inline-flex; align-items: center; padding: 8px 15px; border-radius: 50px; text-decoration: none; font-size: 0.9rem; font-weight: bold; font-family: 'Poppins', sans-serif; transition: all 0.3s ease; }
+        .profile-btn i { margin-right: 6px; font-size: 1.1rem; }
+        .btn-ig-profile { background-color: #fcf2e4; color: #e9911e; }
+        .btn-ig-profile:hover { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: white; }
+        .btn-wa-profile { background-color: #e8f5e9; color: #2e7d32; }
+        .btn-wa-profile:hover { background-color: #25D366; color: white; }
+
+        /* === MENU SECTION === */
+        .menu-section { text-align: center; padding: 20px 0 50px 0; }
+        .menu-title { font-size: 4rem; color: var(--text-dark-orange); text-transform: uppercase; margin-bottom: 40px; text-shadow: 2px 2px 0px var(--white), -2px -2px 0px var(--white), 2px -2px 0px var(--white), -2px 2px 0px var(--white), 0 5px 15px rgba(0,0,0,0.2); }
+        .section-subtitle { font-size: 10rem; color: var(--white); margin-bottom: 100px; margin-top: 100px; line-height: 125px; text-align: center; }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-bottom: 40px; justify-content: center; }
+        .menu-card { background-color: var(--white); border-radius: 20px; text-align: left; box-shadow: 0 10px 20px rgba(0,0,0,0.15); transition: transform 0.3s ease, box-shadow 0.3s ease; cursor: pointer; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+        .menu-card:hover { transform: translateY(-8px); box-shadow: 0 15px 25px rgba(0,0,0,0.3); }
+        .menu-card-img { width: 100%; height: 220px; object-fit: cover; transition: 0.3s; }
+        .menu-card-content { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between;}
+        .menu-card h3 { color: var(--text-dark-orange); font-size: 1.4rem; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .price { background-color: var(--bg-yellow-orange); color: var(--white); padding: 5px 12px; border-radius: 15px; font-size: 1.1rem; }
+        .click-hint { font-size: 0.9rem; color: #888; font-style: italic; margin-top: 10px; font-weight: 600; }
+
+        .badge { position: absolute; top: 15px; left: 15px; padding: 5px 15px; border-radius: 20px; font-weight: bold; font-family: 'Poppins', sans-serif; font-size: 0.8rem; z-index: 2; box-shadow: 0 2px 5px rgba(0,0,0,0.2); text-transform: uppercase; }
+        .badge-soldout { background-color: #dc3545; color: white; }
+        .badge-comingsoon { background-color: #17a2b8; color: white; }
+        .img-soldout { filter: grayscale(100%) opacity(0.7); }
+        .img-comingsoon { filter: brightness(0.6); }
+
+        /* === POPUP MODAL & CART UI === */
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.7); align-items: center; justify-content: center; padding: 20px; overflow-y: auto; }
+        .modal-content { background-color: var(--white); border-radius: 20px; max-width: 450px; width: 100%; position: relative; overflow: hidden; animation: zoomIn 0.3s ease; }
+        @keyframes zoomIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        .close-btn { position: absolute; top: 15px; right: 15px; color: var(--white); background: rgba(0,0,0,0.5); width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; cursor: pointer; z-index: 10; transition: background 0.3s; }
+        .close-btn:hover { background: var(--text-dark-orange); }
+        .modal-img { width: 100%; height: 250px; object-fit: cover; }
+        .modal-body { padding: 25px; text-align: center; }
+        .modal-title { color: var(--text-dark-orange); font-size: 2rem; margin-bottom: 10px; }
+        .modal-price { display: inline-block; background-color: var(--bg-yellow-orange); color: var(--white); padding: 6px 15px; border-radius: 20px; font-size: 1.2rem; font-weight: bold; margin-bottom: 15px; }
+        .modal-desc { color: #555; font-size: 1.05rem; margin-bottom: 25px; }
+
+        /* === FLOATING CART BUTTON === */
+        .floating-cart {
+            position: fixed; bottom: 30px; right: 30px; background-color: #25D366; color: white;
+            border-radius: 50%; width: 65px; height: 65px; display: flex; justify-content: center;
+            align-items: center; font-size: 1.8rem; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            z-index: 900; transition: transform 0.3s ease;
+        }
+        .floating-cart:hover { transform: scale(1.1); }
+        .cart-badge {
+            position: absolute; top: -5px; right: -5px; background: red; color: white; font-family: 'Poppins', sans-serif;
+            border-radius: 50%; width: 25px; height: 25px; display: flex; align-items: center; justify-content: center;
+            font-size: 0.9rem; font-weight: bold; border: 2px solid white;
+        }
+        
+        .cart-item-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; font-family: 'Poppins', sans-serif; }
+        .cart-item-info { flex-grow: 1; }
+        .cart-item-title { font-weight: 600; color: var(--text-dark); margin-bottom: 2px;}
+        .cart-item-price { font-size: 0.9rem; color: var(--text-dark-orange); }
+        .cart-item-qty { display: flex; align-items: center; gap: 10px; }
+        .qty-btn { background: #eee; border: none; width: 25px; height: 25px; border-radius: 50%; font-weight: bold; cursor: pointer; }
+        .qty-btn:hover { background: var(--bg-yellow-orange); color: white; }
+
+        /* === BUTTONS === */
+        .contact-buttons { display: flex; justify-content: center; align-items: center; gap: 15px; flex-wrap: wrap; margin-top: 20px; }
+        .btn-igo, .btn-order, .btn-ig, .btn-order-modal { display: inline-flex; align-items: center; color: var(--white); padding: 12px 30px; border-radius: 50px; text-decoration: none; font-size: 1.2rem; transition: transform 0.3s ease, filter 0.3s ease, background-color 0.3s ease; cursor: pointer; border: none;}
+        .btn-order, .btn-order-modal { background-color: white; color: #E66C24; border: 2px solid transparent; }
+        .btn-order-modal { width: 100%; justify-content: center; }
+        .btn-igo, .btn-ig { color: #E66C24; background: white; }
+        .btn-igo i, .btn-order i, .btn-ig i, .btn-order-modal i { margin-right: 10px; font-size: 1.5rem; }
+        
+        /* Mengatur Hover Default */
+        .btn-order:hover, .btn-order-modal:hover { color: white; background-color: #25D366; transform: scale(1.05); }
+        .btn-igo:hover, .btn-ig:hover { color: white; background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); transform: scale(1.05); }
+
+        /* === PERBAIKAN: KHUSUS TOMBOL TAMBAH KE KERANJANG === */
+        #modalOrderBtn:hover { background-color: #E66C24 !important; color: white !important; }
+        
+        /* State Classes untuk Status Tombol (Dipanggil via JS) */
+        .btn-state-soldout { background-color: #dc3545 !important; color: white !important; pointer-events: none; }
+        .btn-state-comingsoon { background-color: #17a2b8 !important; color: white !important; pointer-events: none; }
+        .btn-state-success, .btn-state-success:hover { background-color: #25D366 !important; color: white !important; transform: scale(1.05); }
+
+        /* === FOOTER === */
+        footer { text-align: center; padding: 20px; font-weight: 500; transition: background-color 0.3s, color 0.3s; }
+
+        /* === PERBAIKAN RESPONSIVE UNTUK HP (MOBILE) === */
+        @media (max-width: 768px) { 
+            header { flex-direction: column; gap: 12px; padding: 15px; text-align: center; }
+            .logo { font-size: 2.3rem; }
+            nav { flex-wrap: wrap; justify-content: center; gap: 6px; }
+            nav a { padding: 6px 14px; font-size: 0.95rem; }
+
+            .login-card { padding: 30px 20px; }
+            .login-card h2 { font-size: 2.2rem; line-height: 1.2; margin-bottom: 15px; }
+
+            .menu-title { font-size: 2.5rem; } 
+            .section-subtitle { font-size: 4rem; line-height: 0.8; margin-top: 60px; margin-bottom: 40px; }
+            
+            .hero-top-text { font-size: 2.2rem; margin-top: 25px; margin-bottom: -12px; white-space: normal; width: 100%; left: 0; transform: none; }
+            .hero-main-text { font-size: 5rem; line-height: 0.8; margin-top: 0px; margin-bottom: 20px; white-space: normal; width: 100%; left: 0; transform: none; }
+            
+            .hero-toptwo-text { font-size: 2.2rem; margin-top: 25px; margin-bottom: -15px; white-space: normal; width: 100%; left: 0; transform: none; }
+            .hero-maintwo-text { font-size: 3.8rem; line-height: 1; margin-top: 0px; margin-bottom: 30px; white-space: normal; width: 100%; left: 0; transform: none; }
+            
+            #welcomeText { font-size: 1.1rem; margin-top: 25px; margin-bottom: 0px; }
+            .owner-title { font-size: 2.2rem; }
+            
+            .about-full-width { padding: 40px 15px; margin-top: 40px; }
+            .about-content { flex-direction: column; gap: 20px; }
+            .about-img { padding-left: 0; justify-content: center; }
+            .about-img img { width: 100%; max-width: 300px; }
+            .about-text { padding-right: 0; text-align: center; }
+            .about-text h2 { font-size: 2.8rem; line-height: 0.9; text-align: center; margin-bottom: 20px; }
+            .about-text p { font-size: 0.95rem; line-height: 1.6; }
+            
+            .modal { align-items: flex-start; padding: 40px 10px; }
+            .modal-content { margin-top: 10px; margin-bottom: 10px; }
+            .modal-img { height: 180px; }
+            .modal-body { padding: 20px; }
+            .modal-title { font-size: 1.6rem; }
+
+            .floating-cart { bottom: 15px; right: 15px; width: 55px; height: 55px; font-size: 1.4rem; }
+        }
+
+        .page-section { display: none; flex: 1; flex-direction: column; }
+        .page-active { display: flex; animation: slideUpFade 0.5s ease forwards; }
+    </style>
+</head>
+<body class="no-scroll">
+
+    <!-- ==================== OVERLAY LOGIN ==================== -->
+    <div id="loginOverlay" class="login-overlay">
+        <div class="login-card">
+            <h2>Selamat Datang!</h2>
+            <input type="text" id="namaInput" placeholder="Ketik nama kamu di sini..." required>
+            <button onclick="masukWebsite()">Masuk Web</button>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">Risol Melt</div>
+        <nav id="navbar">
+            <a onclick="showPage('page-home', this)" class="active">Home</a>
+            <a onclick="showPage('page-menu', this)">Menu</a>
+            <a onclick="showPage('page-order', this)">Order</a>
+        </nav>
+    </header>
+
+    <!-- ==================== BAGIAN HOME ==================== -->
+    <div id="page-home" class="page-section page-active">
+        <div class="container" style="flex: 0 0 auto;">
+            <section class="hero">
+                <p id="welcomeText"></p> 
+                <h2 class="hero-top-text">Homemade</h2>
+                <h2 class="hero-main-text">Sweet<br> Treats</h2>
+                <p>makanan dengan varian rasa gurih & manis yang bikin nagih 🤤 😋</p>
+                
+                <div class="info-badge"><i class="fas fa-map-marker-alt"></i> Jalan PSM - Kircon</div>
+                <div class="info-badge"><i class="fas fa-calendar-alt"></i> Open Lapak: Senin - Jumat</div>
+                <div class="info-badge"><i class="fa-solid fa-truck-fast"></i> PO & Delivery: Sabtu</div>
+
+                <div style="margin-top: 30px; margin-bottom: 20px;">
+                    <a onclick="showPage('page-menu', document.querySelectorAll('#navbar a')[1])" class="btn-igo" style="box-shadow: 0 4px 10px rgba(0,0,0,0.1); cursor: pointer;">
+                        Lihat Menu Lengkap <i class="fa-solid fa-cart-shopping" style="margin-left: 10px; margin-right:0;"></i>
+                    </a>
+                </div>
+            </section>
+        </div>
+
+        <section class="about-full-width">
+            <div class="about-content">
+                <div class="about-img">
+                    <img src="produk.png" alt="Produk Risol Melt">
+                </div>
+                <div class="about-text">
+                    <h2>Sensasi Lumer <br> di Tiap Gigitan!</h2>
+                    <p><strong>Risol Melt</strong> menghadirkan revolusi rasa dengan kulit super garing di luar dan isian lumer yang melimpah di dalam. Dibuat menggunakan resep rahasia dan bahan baku premium, setiap varian menu diracik secara spesial untuk memanjakan lidah Anda.</p>
+                    <p>Kami hadir dalam perpaduan rasa manis yang legit dan gurih yang <b>creamy</b>. Cocok banget buat jadi teman ngopi, nonton film, atau sekadar cemilan asik saat ngumpul bareng bestie. Cobain dan buktikan lumernya!</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== BAGIAN MENU ==================== -->
+    <div id="page-menu" class="page-section">
+        <div class="container">
+            <section class="menu-section">
+                <h2 class="section-subtitle">Menu<br>Spesial!!</h2>
+                
+                <div class="menu-grid">
+                    <div class="menu-card" onclick="openModal('Dimsum Keju Chili Oil', '13k / 4pcs', 'Dimsum goreng super garing dengan isian keju meleleh yang gurih dan creamy. Perpaduan tekstur yang bikin nagih!' , 'dimsum.jpeg', 'available', 13000)">
+                        <img src="dimsum.jpeg" alt="Dimsum Keju Chili Oil" class="menu-card-img">
+                        <div class="menu-card-content">
+                            <h3>Dimsum Keju <span class="price">13k</span></h3>
+                            <p class="click-hint"><i class="fas fa-hand-pointer"></i> Klik untuk detail & order</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-card" onclick="openModal('Cireng Kuah Keju', '11k / 6pcs', 'Cireng hangat bertekstur kenyal khas, disiram kuah keju spesial yang kental, gurih, dan kaya rasa.', 'cireng.jpeg', 'available', 11000)">
+                        <img src="cireng.jpeg" alt="Cireng Kuah Keju" class="menu-card-img">
+                        <div class="menu-card-content">
+                            <h3>Cireng Kuah Keju <span class="price">11k</span></h3>
+                            <p class="click-hint"><i class="fas fa-hand-pointer"></i> Klik untuk detail & order</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-card" onclick="openModal('Risol Matcha Cheese Melt', '12k', 'Risol manis dengan kulit super renyah, diisi lumeran saus matcha premium dan taburan keju gurih yang pecah di mulut.', 'matcha.jpeg', 'soldout', 12000)">
+                        <span class="badge badge-soldout">Sold Out</span>
+                        <img src="matcha.jpeg" alt="Matcha Cheese Melt" class="menu-card-img img-soldout">
+                        <div class="menu-card-content">
+                            <h3>Matcha Cheese <span class="price">12k</span></h3>
+                            <p class="click-hint" style="color: #dc3545;"><i class="fas fa-times-circle"></i> Varian Sedang Kosong</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-card" onclick="openModal('Risol Cokelat Cheese Melt', '12k', 'Sensasi cokelat lumer berpadu dengan keju lezat di dalam balutan kulit risol yang garing. Pas banget buat sweet tooth!', 'cokelat.jpeg', 'soldout', 12000)">
+                        <span class="badge badge-soldout">Sold Out</span>
+                        <img src="cokelat.jpeg" alt="Cokelat Cheese Melt" class="menu-card-img img-soldout">
+                        <div class="menu-card-content">
+                            <h3>Cokelat Cheese <span class="price">12k</span></h3>
+                            <p class="click-hint" style="color: #dc3545;"><i class="fas fa-times-circle"></i> Varian Sedang Kosong</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-card" onclick="openModal('Risol Ayam Ori & Pedas', '10k', 'Risol gurih dengan isian ayam suwir bumbu rahasia yang melimpah. Tersedia dalam varian original yang nikmat dan pedas yang nampol abis!', 'ayam.jpeg', 'soldout', 10000)">
+                        <span class="badge badge-soldout">Sold Out</span>
+                        <img src="ayam.jpeg" alt="Ayam Ori/Pedas" class="menu-card-img img-soldout">
+                        <div class="menu-card-content">
+                            <h3>Ayam (Ori/Pedas) <span class="price">10k</span></h3>
+                            <p class="click-hint" style="color: #dc3545;"><i class="fas fa-times-circle"></i> Varian Sedang Kosong</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-card" onclick="openModal('Minuman Segar', 'TBA', 'Nantikan kesegaran hakiki yang cocok banget buat meredakan dahaga setelah ngemil Risol Melt. Berbagai varian segar akan segera hadir menemani harimu!', 'drink.jpeg', 'comingsoon', 0)">
+                        <span class="badge badge-comingsoon">Coming Soon</span>
+                        <img src="drink.jpeg" alt="Minuman" class="menu-card-img img-comingsoon">
+                        <div class="menu-card-content">
+                            <h3>Minuman Segar <span class="price">???</span></h3>
+                            <p class="click-hint" style="color: #17a2b8;"><i class="fas fa-clock"></i> Akan Segera Hadir!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- ==================== BAGIAN ORDER ==================== -->
+    <div id="page-order" class="page-section">
+        <div class="container">
+            <section class="hero" style="width: 100%; padding: 40px 20px 20px 20px;">
+                <h2 class="hero-toptwo-text">Yuk,</h2>
+                <h2 class="hero-maintwo-text">Order Now!</h2>
+                <p style="margin-bottom: 30px;">Pilih menu favoritmu dan hubungi kami langsung via WhatsApp. <br> Jangan lupa cek keseruan kami di Instagram ya!</p>
+                
+                <div class="contact-buttons">
+                    <a href="https://wa.me/6283842425207" class="btn-order" target="_blank">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                    
+                    <a href="https://instagram.com/hellorisolmelt" class="btn-ig" target="_blank">
+                        <i class="fab fa-instagram"></i> Instagram
+                    </a>
+                </div>
+            </section>
+
+            <!-- Profil Owner -->
+            <div class="owner-section">
+                <h3 class="owner-title">Meet The Founders</h3>
+                <div class="profile-grid">
+                    <div class="profile-card">
+                        <div class="profile-icon"><img src="foto1.jpeg" alt="Silvi"></div>
+                        <h4 class="profile-name">Silvi Citra Mahesa</h4>
+                        <h6 class="profile-desk">Berfokus pada inovasi kuliner dan resep, memastikan setiap<br> menu Risol Melt memiliki cita rasa otentik dengan<br>bahan berkualitas tinggi.</h6>
+                        <div class="profile-links">
+                            <a href="https://instagram.com/silvicitraa_" target="_blank" class="profile-btn btn-ig-profile"><i class="fab fa-instagram"></i> @silvicitraa_</a>
+                            <a href="https://wa.me/6285163242091" target="_blank" class="profile-btn btn-wa-profile"><i class="fab fa-whatsapp"></i> Chat WA</a>
+                        </div>
+                    </div>
+                    <div class="profile-card">
+                        <div class="profile-icon"><img src="foto2.jpeg" alt="Andrean"></div>
+                        <h4 class="profile-name">Andrean Dhika Permana</h4>
+                        <h6 class="profile-desk">Bertanggung jawab atas operasional dan pemasaran digital. <br> Berkomitmen menghadirkan pengalaman pelayanan pelanggan <br> yang memuaskan.</h6>
+                        <div class="profile-links">
+                            <a href="https://instagram.com/dhikaa.fx" target="_blank" class="profile-btn btn-ig-profile"><i class="fab fa-instagram"></i> @dhikaa.fx</a>
+                            <a href="https://wa.me/62895632030066" target="_blank" class="profile-btn btn-wa-profile"><i class="fab fa-whatsapp"></i> Chat WA</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FITUR KERANJANG & MODAL ==================== -->
+    
+    <!-- Floating Cart Button -->
+    <div id="floatingCart" class="floating-cart" onclick="openCartModal()" style="display: none;">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span id="cartCount" class="cart-badge">0</span>
+    </div>
+
+    <!-- Modal Keranjang Belanja -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content" style="padding: 25px;">
+            <span class="close-btn" onclick="closeCartModal()">&times;</span>
+            <h2 style="color: var(--text-dark-orange); font-family: 'New Sosis', cursive; text-align: center; font-size: 2.5rem; margin-bottom: 20px;">Keranjangmu</h2>
+            
+            <div id="cartItemsList" style="max-height: 250px; overflow-y: auto; text-align: left; margin-bottom: 15px;">
+                <!-- Item keranjang akan di-generate via JavaScript di sini -->
+            </div>
+            
+            <div style="border-top: 2px dashed #ccc; padding-top: 15px; margin-bottom: 20px; font-family: 'Poppins', sans-serif;">
+                <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 1.2rem;">
+                    <span>Total Belanja:</span>
+                    <span id="cartTotalDisplay" style="color: var(--text-dark-orange);">Rp 0</span>
+                </div>
+                <div style="font-size: 0.8rem; color: #888; text-align: left; margin-top: 5px; font-style: italic;">
+                    *Total belanjaan belum termasuk dengan ongkir
+                </div>
+            </div>
+            
+            <button onclick="checkoutWA()" class="btn-order-modal" style="width: 100%;">
+                <i class="fab fa-whatsapp"></i> Pesan via WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Detail Menu -->
+    <div id="menuModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <img id="modalImg" src="" alt="Foto Menu" class="modal-img">
+            <div class="modal-body">
+                <h2 id="modalTitle" class="modal-title">Nama Menu</h2>
+                <div id="modalPrice" class="modal-price">Harga</div>
+                <p id="modalDesc" class="modal-desc">Deskripsi makanan akan muncul di sini.</p>
+                <button id="modalOrderBtn" class="btn-order-modal">
+                    <i id="modalIcon" class="fa-solid fa-cart-plus"></i> <span id="modalBtnText">Tambah ke Keranjang</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer style="color: var(--text-dark); text-shadow: none; background-color: var(--white);">
+        <p>&copy; 2026 Risol Melt. All rights reserved.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            let savedName = localStorage.getItem("namaPengunjung");
+            if (savedName) {
+                document.getElementById("welcomeText").innerHTML = `Halo ${savedName}, <br> Selamat datang di Risolmelt!`;
+                let overlay = document.getElementById("loginOverlay");
+                overlay.style.visibility = "hidden";
+                overlay.style.opacity = "0";
+                overlay.style.display = "none"; 
+                document.body.classList.remove("no-scroll");
+            }
+        });
+
+        function masukWebsite() {
+            let nama = document.getElementById("namaInput").value;
+            if (nama.trim() === "") {
+                alert("Halo! Tolong masukkan nama kamu dulu ya.");
+                return;
+            }
+            localStorage.setItem("namaPengunjung", nama);
+            document.getElementById("welcomeText").innerHTML = `Halo ${nama}, <br> Selamat datang di Risolmelt!`;
+            let overlay = document.getElementById("loginOverlay");
+            overlay.style.opacity = "0";
+            setTimeout(() => {
+                overlay.style.visibility = "hidden";
+                overlay.style.display = "none";
+                document.body.classList.remove("no-scroll"); 
+            }, 500); 
+        }
+
+        document.getElementById("namaInput").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") { event.preventDefault(); masukWebsite(); }
+        });
+
+        function showPage(pageId, clickedLink) {
+            let pages = document.querySelectorAll('.page-section');
+            pages.forEach(page => { page.classList.remove('page-active'); });
+            document.getElementById(pageId).classList.add('page-active');
+
+            let links = document.querySelectorAll('#navbar a');
+            links.forEach(link => { link.classList.remove('active'); });
+            if (clickedLink) { clickedLink.classList.add('active'); }
+            
+            let footer = document.querySelector('footer');
+            if(pageId === 'page-home') {
+                footer.style.color = 'var(--text-dark)';
+                footer.style.textShadow = 'none';
+                footer.style.backgroundColor = 'var(--white)';
+            } else { 
+                footer.style.color = 'var(--white)';
+                footer.style.textShadow = '1px 1px 2px rgba(0,0,0,0.5)';
+                footer.style.backgroundColor = 'transparent';
+            }
+            window.scrollTo(0, 0);
+        }
+        
+        let cart = []; 
+        const menuModal = document.getElementById("menuModal");
+        const cartModal = document.getElementById("cartModal");
+
+        function openModal(title, priceText, desc, imageSrc, status, priceNum) {
+            document.getElementById("modalTitle").innerText = title;
+            document.getElementById("modalPrice").innerText = priceText;
+            document.getElementById("modalDesc").innerText = desc;
+            document.getElementById("modalImg").src = imageSrc;
+            
+            const btn = document.getElementById("modalOrderBtn");
+            const btnText = document.getElementById("modalBtnText");
+            const btnIcon = document.getElementById("modalIcon");
+            
+            btn.onclick = null; 
+            
+            // PERBAIKAN: Menghapus semua class state agar tampilannya tidak bentrok dengan klik sebelumnya
+            btn.classList.remove("btn-state-soldout", "btn-state-comingsoon", "btn-state-success");
+
+            if (status === 'soldout' || status === 'comingsoon') {
+                btnText.innerText = status === 'soldout' ? "Sedang Kosong" : "Segera Hadir";
+                btnIcon.className = status === 'soldout' ? "fas fa-times-circle" : "fas fa-clock";
+                
+                if (status === 'soldout') btn.classList.add("btn-state-soldout");
+                if (status === 'comingsoon') btn.classList.add("btn-state-comingsoon");
+            } else {
+                btnText.innerText = "Tambah ke Keranjang";
+                btnIcon.className = "fa-solid fa-cart-plus";
+                
+                btn.onclick = function() {
+                    tambahKeKeranjang(title, priceNum);
+                };
+            }
+            menuModal.style.display = "flex";
+        }
+
+        function closeModal() { menuModal.style.display = "none"; }
+        function openCartModal() { cartModal.style.display = "flex"; }
+        function closeCartModal() { cartModal.style.display = "none"; }
+
+        function tambahKeKeranjang(title, priceNum) {
+            let existingItem = cart.find(item => item.title === title);
+            
+            if(existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({ title: title, price: priceNum, qty: 1 });
+            }
+            
+            updateCartUI(); 
+            
+            const btn = document.getElementById("modalOrderBtn");
+            const btnText = document.getElementById("modalBtnText");
+            const btnIcon = document.getElementById("modalIcon");
+            const oriText = btnText.innerText;
+            const oriIcon = btnIcon.className;
+
+            // PERBAIKAN: Menambahkan Class Success untuk efek hijau saat di klik
+            btnText.innerText = "Berhasil Ditambahkan!";
+            btnIcon.className = "fa-solid fa-check";
+            btn.classList.add("btn-state-success");
+            
+            setTimeout(() => {
+                closeModal();
+                btnText.innerText = oriText;
+                btnIcon.className = oriIcon;
+                btn.classList.remove("btn-state-success"); // Menghapus warna hijau saat modal ketutup
+            }, 800);
+        }
+
+        function ubahQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1); 
+            }
+            updateCartUI();
+            if (cart.length === 0) { closeCartModal(); }
+        }
+
+        function updateCartUI() {
+            const cartCountBadge = document.getElementById("cartCount");
+            const floatingCart = document.getElementById("floatingCart");
+            const cartItemsList = document.getElementById("cartItemsList");
+            const cartTotalDisplay = document.getElementById("cartTotalDisplay");
+            
+            let totalQty = 0;
+            let totalPrice = 0;
+            cartItemsList.innerHTML = ""; 
+
+            cart.forEach((item, index) => {
+                totalQty += item.qty;
+                let subtotal = item.qty * item.price;
+                totalPrice += subtotal;
+
+                let subtotalStr = "Rp " + subtotal.toLocaleString('id-ID');
+
+                cartItemsList.innerHTML += `
+                    <div class="cart-item-row">
+                        <div class="cart-item-info">
+                            <div class="cart-item-title">${item.title}</div>
+                            <div class="cart-item-price">${subtotalStr}</div>
+                        </div>
+                        <div class="cart-item-qty">
+                            <button class="qty-btn" onclick="ubahQty(${index}, -1)">-</button>
+                            <span style="font-weight:bold;">${item.qty}</span>
+                            <button class="qty-btn" onclick="ubahQty(${index}, 1)">+</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            cartCountBadge.innerText = totalQty;
+            cartTotalDisplay.innerText = "Rp " + totalPrice.toLocaleString('id-ID');
+
+            if(totalQty > 0) {
+                floatingCart.style.display = "flex";
+            } else {
+                floatingCart.style.display = "none";
+            }
+        }
+
+        function checkoutWA() {
+            if(cart.length === 0) return;
+            
+            let namaPembeli = localStorage.getItem("namaPengunjung") || "Kak";
+            let text = `Halo Min, saya *${namaPembeli}* mau order Risol Melt nih:\n\n`;
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                let subtotal = item.qty * item.price;
+                total += subtotal;
+                text += `${index + 1}. ${item.title} (${item.qty}x) - Rp ${subtotal.toLocaleString('id-ID')}\n`;
+            });
+            
+            text += `\n*Total Belanja: Rp ${total.toLocaleString('id-ID')}* _(Belum termasuk ongkir)_\n\nApakah stoknya aman dan bisa diproses?`;
+            
+            let waNumber = "6283842425207"; 
+            let waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
+            
+            window.open(waUrl, '_blank');
+        }
+
+        window.onclick = function(event) {
+            if (event.target == menuModal) { closeModal(); }
+            if (event.target == cartModal) { closeCartModal(); }
+        }
+    </script>
+</body>
+</html>
