@@ -267,6 +267,51 @@
 
         /* === PERBAIKAN RESPONSIVE UNTUK HP (MOBILE) === */
         @media (max-width: 768px) { 
+            /* === KODE TAMBAHAN UNTUK MENU 2 BARIS DI HP === */
+        .menu-grid {
+            grid-template-columns: repeat(2, 1fr); /* Memaksa grid menjadi 2 kolom rata */
+            gap: 10px; /* Memperkecil jarak antar card agar pas di layar */
+        }
+        .menu-card-img {
+            height: 120px; /* Menyesuaikan tinggi gambar agar tidak terlalu memanjang */
+        }
+        .menu-card-content {
+            padding: 10px; /* Mengurangi padding dalam card */
+        }
+        .menu-card h3 {
+            font-size: 0.9rem; /* Memperkecil judul menu */
+            flex-direction: column; /* Memaksa harga turun ke bawah agar teks tidak tumpang tindih */
+            align-items: flex-start;
+            gap: 5px;
+        }
+        .price {
+            font-size: 0.8rem;
+            padding: 3px 8px;
+        }
+        .click-hint {
+            font-size: 0.65rem; /* Memperkecil teks instruksi */
+            margin-top: 5px;
+        }
+        .badge {
+            font-size: 0.6rem;
+            padding: 3px 8px;
+        }
+
+        /* === KODE TAMBAHAN UNTUK TOMBOL ORDER SEJAJAR DI HP === */
+        .contact-buttons {
+            flex-wrap: nowrap; /* Mencegah tombol turun ke baris bawah */
+            gap: 10px; /* Jarak antar tombol */
+        }
+        .btn-order, .btn-ig {
+            padding: 10px 5px; /* Mengurangi padding tombol */
+            font-size: 0.85rem; /* Memperkecil ukuran teks */
+            flex: 1; /* Membuat kedua tombol membagi lebar layar sama rata */
+            justify-content: center;
+        }
+        .btn-order i, .btn-ig i {
+            margin-right: 5px;
+            font-size: 1rem;
+        }
             header { flex-direction: column; gap: 12px; padding: 15px; text-align: center; }
             .logo { font-size: 2.3rem; }
             nav { flex-wrap: wrap; justify-content: center; gap: 6px; }
@@ -293,7 +338,7 @@
             .about-img img { width: 100%; max-width: 300px; }
             .about-text { padding-right: 0; text-align: center; }
             .about-text h2 { font-size: 2.8rem; line-height: 0.9; text-align: center; margin-bottom: 20px; }
-            .about-text p { font-size: 0.95rem; line-height: 1.6; }
+            .about-text p { font-size: 0.7rem; line-height: 1.6; }
             
             .modal { align-items: flex-start; padding: 40px 10px; }
             .modal-content { margin-top: 10px; margin-bottom: 10px; }
@@ -302,6 +347,14 @@
             .modal-title { font-size: 1.6rem; }
 
             .floating-cart { bottom: 15px; right: 15px; width: 55px; height: 55px; font-size: 1.4rem; }
+            /* === KODE TAMBAHAN UNTUK FOOTER LEBIH KECIL DI HP === */
+            footer {
+                padding: 10px; /* Mengurangi jarak atas-bawah yang awalnya 20px menjadi 10px */
+            }
+            footer p {
+                font-size: 0.8rem; /* Memperkecil ukuran teks footer agar lebih pas di layar HP */
+                margin: 0; /* Memastikan tidak ada jarak berlebih di teks */
+            }
         }
 
         .page-section { display: none; flex: 1; flex-direction: column; }
@@ -386,29 +439,29 @@
                         </div>
                     </div>
 
-                    <div class="menu-card" onclick="openModal('Risol Matcha Cheese Melt', '12k', 'Risol manis dengan kulit super renyah, diisi lumeran saus matcha premium dan taburan keju gurih yang pecah di mulut.', 'matcha.jpeg', 'soldout', 12000)">
+                    <div class="menu-card" onclick="openModal('Risol Matcha Cheese Melt', '5k', 'Risol manis dengan kulit super renyah, diisi lumeran saus matcha premium dan taburan keju gurih yang pecah di mulut.', 'matcha.jpeg', 'soldout', 12000)">
                         <span class="badge badge-soldout">Sold Out</span>
                         <img src="matcha.jpeg" alt="Matcha Cheese Melt" class="menu-card-img img-soldout">
                         <div class="menu-card-content">
-                            <h3>Matcha Cheese <span class="price">12k</span></h3>
+                            <h3>Matcha Cheese <span class="price">5k</span></h3>
                             <p class="click-hint" style="color: #dc3545;"><i class="fas fa-times-circle"></i> Varian Sedang Kosong</p>
                         </div>
                     </div>
 
-                    <div class="menu-card" onclick="openModal('Risol Cokelat Cheese Melt', '12k', 'Sensasi cokelat lumer berpadu dengan keju lezat di dalam balutan kulit risol yang garing. Pas banget buat sweet tooth!', 'cokelat.jpeg', 'soldout', 12000)">
+                    <div class="menu-card" onclick="openModal('Risol Cokelat Cheese Melt', '5k', 'Sensasi cokelat lumer berpadu dengan keju lezat di dalam balutan kulit risol yang garing. Pas banget buat sweet tooth!', 'cokelat.jpeg', 'soldout', 12000)">
                         <span class="badge badge-soldout">Sold Out</span>
                         <img src="cokelat.jpeg" alt="Cokelat Cheese Melt" class="menu-card-img img-soldout">
                         <div class="menu-card-content">
-                            <h3>Cokelat Cheese <span class="price">12k</span></h3>
+                            <h3>Cokelat Cheese <span class="price">5k</span></h3>
                             <p class="click-hint" style="color: #dc3545;"><i class="fas fa-times-circle"></i> Varian Sedang Kosong</p>
                         </div>
                     </div>
 
-                    <div class="menu-card" onclick="openModal('Risol Ayam Ori & Pedas', '10k', 'Risol gurih dengan isian ayam suwir bumbu rahasia yang melimpah. Tersedia dalam varian original yang nikmat dan pedas yang nampol abis!', 'ayam.jpeg', 'soldout', 10000)">
+                    <div class="menu-card" onclick="openModal('Risol Ayam Ori & Pedas', '5k', 'Risol gurih dengan isian ayam suwir bumbu rahasia yang melimpah. Tersedia dalam varian original yang nikmat dan pedas yang nampol abis!', 'ayam.jpeg', 'soldout', 10000)">
                         <span class="badge badge-soldout">Sold Out</span>
                         <img src="ayam.jpeg" alt="Ayam Ori/Pedas" class="menu-card-img img-soldout">
                         <div class="menu-card-content">
-                            <h3>Ayam (Ori/Pedas) <span class="price">10k</span></h3>
+                            <h3>Ayam (Ori/Pedas) <span class="price">5k</span></h3>
                             <p class="click-hint" style="color: #dc3545;"><i class="fas fa-times-circle"></i> Varian Sedang Kosong</p>
                         </div>
                     </div>
@@ -484,7 +537,7 @@
     <div id="cartModal" class="modal">
         <div class="modal-content" style="padding: 25px;">
             <span class="close-btn" onclick="closeCartModal()">&times;</span>
-            <h2 style="color: var(--text-dark-orange); font-family: 'New Sosis', cursive; text-align: center; font-size: 2.5rem; margin-bottom: 20px;">Keranjangmu</h2>
+            <h2 style="color: var(--text-dark-orange); font-family: 'New Sosis', cursive; text-align: center; font-size: 2rem; margin-bottom: 20px;">Keranjangmu</h2>
             
             <div id="cartItemsList" style="max-height: 250px; overflow-y: auto; text-align: left; margin-bottom: 15px;">
                 <!-- Item keranjang akan di-generate via JavaScript di sini -->
